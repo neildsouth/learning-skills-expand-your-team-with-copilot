@@ -1,10 +1,13 @@
 /* Color palette */
 :root {
+  color-scheme: light;
+
   /* Primary colors */
   --primary: #1a237e;
   --primary-light: #534bae;
   --primary-dark: #000051;
   --primary-text: #ffffff;
+  --heading: var(--primary);
 
   /* Secondary colors */
   --secondary: #ff6f00;
@@ -32,6 +35,38 @@
   --info-light: #d1ecf1;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #3949ab;
+  --primary-light: #4b5cbd;
+  --primary-dark: #283593;
+  --heading: #b8c1ff;
+  --background: #121212;
+  --surface: #1e1e1e;
+  --text-primary: #eeeeee;
+  --text-secondary: #bbbbbb;
+  --border: #484848;
+  --border-light: #333333;
+  --border-focus: #777777;
+  --success: #81c784;
+  --success-light: #193b24;
+  --warning: #ffb74d;
+  --warning-light: #443414;
+  --error: #ef9a9a;
+  --error-light: #481f24;
+  --info: #80deea;
+  --info-light: #173c43;
+}
+
+input {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+input::placeholder {
+  color: var(--text-secondary);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -52,7 +87,7 @@ body {
 
 header {
   text-align: center;
-  padding: 12px 0;
+  padding: 48px 12px 12px;
   margin-bottom: 15px;
   background-color: var(--primary);
   color: var(--primary-text);
@@ -91,7 +126,7 @@ section h3 {
   margin-bottom: 15px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
-  color: var(--primary);
+  color: var(--heading);
   font-size: 1.1rem;
 }
 
@@ -113,7 +148,7 @@ section h3 {
   margin-bottom: 15px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
-  color: var(--primary);
+  color: var(--heading);
   font-size: 1.1rem;
 }
 
@@ -171,7 +206,7 @@ section h3 {
 
 .activity-card h4 {
   margin-bottom: 8px;
-  color: var(--primary);
+  color: var(--heading);
   font-size: 1rem;
   letter-spacing: 0.3px;
   padding-bottom: 6px;
@@ -246,7 +281,7 @@ section h3 {
 }
 
 .participants-list h5 {
-  color: var(--primary);
+  color: var(--heading);
   margin-bottom: 5px;
   font-size: 0.8em;
 }
@@ -445,7 +480,7 @@ button {
 
 /* Login modal specific styling */
 #login-modal .modal-content h3 {
-  color: var(--primary);
+  color: var(--heading);
   font-size: 1.2rem;
   margin-bottom: 15px;
   text-align: center;
@@ -617,6 +652,9 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #user-status {
